@@ -11,28 +11,42 @@ extractor.py - שליפת EXIF מתמונות
 
 """
 
+def dms_to_decimal(dms_tuple, ref):
+    degrees = float(dms_tuple[0])
+    minutes = float(dms_tuple[1])
+    seconds = float(dms_tuple[2])
+    decimal = degrees + minutes / 60 + seconds / 3600
+    if ref in [b'S', b'W', 'S', 'W']:
+        decimal = -decimal
+    return decimal
 
 def has_gps(data: dict):
-    pass
+    return "GPSInfo" in data
 
 
 def latitude(data: dict):
-    pass
+    gps_info = data.get("GPSInfo")
+    if gps_info and (2 in gps_info) and (1 in gps_info):
+        return dms_to_decimal(gps_info[2], gps_info[1])
+    return None
 
 
 def longitude(data: dict):
-    pass
+    gps_info = data.get("GPSInfo")
+    if gps_info and (4 in gps_info) and (3 in gps_info):
+        return dms_to_decimal(gps_info[4], gps_info[3])
+    return None
 
 def datatime(data: dict):
-    pass
+    return data.get("DateTimeOriginal") or data.get("DateTime")
 
 
 def camera_make(data: dict):
-    pass
+    return data.get("Make")
 
 
 def camera_model(data: dict):
-    pass
+    return data.get("Model")
 
 
 def extract_metadata(image_path):
@@ -95,4 +109,13 @@ def extract_all(folder_path):
     Returns:
         list של dicts (כמו extract_metadata)
     """
-    pass
+    results = []
+    path = Path(folder_path)
+    if not path.is_dir():
+        return results
+    for file_path in path.iterdir():
+        if file_path.is_file() and file_path.suffix.lower() in [".jpg", ".jpeg"]:
+            metadata = extract_metadata(file_path)
+            results.append(metadata)
+    return results
+

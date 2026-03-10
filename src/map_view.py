@@ -14,10 +14,11 @@ map_view.py - יצירת מפה אינטראקטיבית
 """
 
 import folium
+from extractor import extract_all
+from timeline import create_timeline
 
-
-def sort_by_time(arr):
-    pass
+# def sort_by_time(arr):
+#     pass
 
 
 def create_map(images_data):
@@ -30,21 +31,47 @@ def create_map(images_data):
     Returns:
         string של HTML (המפה)
     """
-    pass
+    gps_images = [img for img in images_data if img["has_gps"]]
+    
+    if not gps_images:
+        return "<h2>No GPS data found</h2>"
+    
+    
+    center_lat = sum(img["latitude"] for img in gps_images) / len(gps_images)
+    center_lon = sum(img["longitude"] for img in gps_images) / len(gps_images)
+    
+    m = folium.Map(location=[center_lat, center_lon], zoom_start=8)
+    available_colors = ['blue', 'red','green', 'purple', 'orange', 'darkred', 'pink', 'cadetblue', 'gray', 'black']
+    devices_list = [img["camera_model"] for img in gps_images if img["camera_model"]]
+    c_d_dict = {}
+    index = 0
+    for device in devices_list:
+        if device not in c_d_dict:
+            c_d_dict[device] = available_colors[index]
+            index+=1
+    
+    for img in gps_images:
+        if img["camera_model"]:
+            device_color = c_d_dict.get(img["camera_model"])
+            costum_icon = folium.Icon(color=device_color,icon='camera', prefix='fa')
+        else:
+            costum_icon = folium.Icon(color="gray",icon='camera', prefix='fa')
+        folium.Marker(
+            location=[img["latitude"], img["longitude"]],
+            popup=f"{img['filename']}<br>{img['datetime']}<br>{img['camera_model']}",
+            icon= costum_icon
+        ).add_to(m)
+    create_timeline(images_data=images_data,m=m)
+    
+    return m._repr_html_()
 
 
 
 if __name__ == "__main__":
-    # תיקון: fake_data הועבר לכאן מגוף הקובץ - כדי שלא ירוץ בכל import
-    fake_data = [
-        {"filename": "test1.jpg", "latitude": 32.0853, "longitude": 34.7818,
-         "has_gps": True, "camera_make": "Samsung", "camera_model": "Galaxy S23",
-         "datetime": "2025-01-12 08:30:00"},
-        {"filename": "test2.jpg", "latitude": 31.7683, "longitude": 35.2137,
-         "has_gps": True, "camera_make": "Apple", "camera_model": "iPhone 15 Pro",
-         "datetime": "2025-01-13 09:00:00"},
-    ]
-    html = create_map(fake_data)
+
+    exif_data = extract_all(r"C:\Users\yoelo\OneDrive\שולחן העבודה\end-project\image_intel_group3\images")
+
+    html = create_map(exif_data)
     with open("test_map.html", "w", encoding="utf-8") as f:
         f.write(html)
     print("Map saved to test_map.html")

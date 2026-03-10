@@ -1,0 +1,1122 @@
+<div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css&quot;/&gt;
+    
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_8e6ddb7045f89608d04d629f28378d86 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+        
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.1.2/dist/leaflet-ant-path.min.js&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    
+    
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_8e6ddb7045f89608d04d629f28378d86&quot; &gt;&lt;/div&gt;
+        
+&lt;/body&gt;
+&lt;script&gt;
+    
+    
+            var map_8e6ddb7045f89608d04d629f28378d86 = L.map(
+                &quot;map_8e6ddb7045f89608d04d629f28378d86&quot;,
+                {
+                    center: [31.1990472, 34.90442826666666],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 8,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_0928f6160e263df250321a32d227bc48 = L.tileLayer(
+                &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 19,
+  &quot;maxNativeZoom&quot;: 19,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;\u0026copy; \u003ca href=\&quot;https://www.openstreetmap.org/copyright\&quot;\u003eOpenStreetMap\u003c/a\u003e contributors&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+        
+    
+            tile_layer_0928f6160e263df250321a32d227bc48.addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_83913ed1eca0d84bb592b37a9fda3a85 = L.marker(
+                [32.0853, 34.7818],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_9cf2d615de2258a9b96b7164bd140872 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;blue&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_fc566b4db63be9ce7db3e4fa34cd1236 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_0d500c7ec796c2d66da1d24f74220898 = $(`&lt;div id=&quot;html_0d500c7ec796c2d66da1d24f74220898&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_001.jpg&lt;br&gt;2025:01:12 08:30:00&lt;br&gt;Galaxy S23&lt;/div&gt;`)[0];
+                popup_fc566b4db63be9ce7db3e4fa34cd1236.setContent(html_0d500c7ec796c2d66da1d24f74220898);
+            
+        
+
+        marker_83913ed1eca0d84bb592b37a9fda3a85.bindPopup(popup_fc566b4db63be9ce7db3e4fa34cd1236)
+        ;
+
+        
+    
+    
+                marker_83913ed1eca0d84bb592b37a9fda3a85.setIcon(icon_9cf2d615de2258a9b96b7164bd140872);
+            
+    
+            ant_path_c51ed169f5fa4c143471bb541b47b505 = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_3a031d8f329a90eaa0fc4d6d0016a894 = L.marker(
+                [32.0804, 34.7805],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_64c4cfd08a16b55958857e8ed57a80f4 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;blue&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_084f92dc68f878a3bd5752c5354ca97c = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_c975d506c0a280b19998573c7a8c0065 = $(`&lt;div id=&quot;html_c975d506c0a280b19998573c7a8c0065&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_002.jpg&lt;br&gt;2025:01:12 11:15:00&lt;br&gt;Galaxy S23&lt;/div&gt;`)[0];
+                popup_084f92dc68f878a3bd5752c5354ca97c.setContent(html_c975d506c0a280b19998573c7a8c0065);
+            
+        
+
+        marker_3a031d8f329a90eaa0fc4d6d0016a894.bindPopup(popup_084f92dc68f878a3bd5752c5354ca97c)
+        ;
+
+        
+    
+    
+                marker_3a031d8f329a90eaa0fc4d6d0016a894.setIcon(icon_64c4cfd08a16b55958857e8ed57a80f4);
+            
+    
+            ant_path_d5403eea831da1f5b1dcc72b5d42e853 = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_9224637432c8df234f464382a1a9a48c = L.marker(
+                [32.0667, 34.7667],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_bd62fc58160fe2f71bc70cedb1290660 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;blue&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_4ad329a7fa4cda127e309b070db65280 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_1cab67d9dd9e5fdb543aa1dddad364bf = $(`&lt;div id=&quot;html_1cab67d9dd9e5fdb543aa1dddad364bf&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_003.jpg&lt;br&gt;2025:01:12 14:00:00&lt;br&gt;Galaxy S23&lt;/div&gt;`)[0];
+                popup_4ad329a7fa4cda127e309b070db65280.setContent(html_1cab67d9dd9e5fdb543aa1dddad364bf);
+            
+        
+
+        marker_9224637432c8df234f464382a1a9a48c.bindPopup(popup_4ad329a7fa4cda127e309b070db65280)
+        ;
+
+        
+    
+    
+                marker_9224637432c8df234f464382a1a9a48c.setIcon(icon_bd62fc58160fe2f71bc70cedb1290660);
+            
+    
+            ant_path_d699bdaa3fc06357bf9a6e40093a186a = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_b41dad092136f9eba428f3a652f484a5 = L.marker(
+                [31.7683, 35.2137],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_0fecdbb925f97663c5458fbe8b9f7d97 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_30b8bf33f9e807f792a4a548ebe5a4d2 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_aede208410ea58494a6ed2c187bc78a3 = $(`&lt;div id=&quot;html_aede208410ea58494a6ed2c187bc78a3&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_004.jpg&lt;br&gt;2025:01:13 09:00:00&lt;br&gt;iPhone 15 Pro&lt;/div&gt;`)[0];
+                popup_30b8bf33f9e807f792a4a548ebe5a4d2.setContent(html_aede208410ea58494a6ed2c187bc78a3);
+            
+        
+
+        marker_b41dad092136f9eba428f3a652f484a5.bindPopup(popup_30b8bf33f9e807f792a4a548ebe5a4d2)
+        ;
+
+        
+    
+    
+                marker_b41dad092136f9eba428f3a652f484a5.setIcon(icon_0fecdbb925f97663c5458fbe8b9f7d97);
+            
+    
+            ant_path_15eb5d36cae01b847645d4c5f3967184 = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_1403742fe0d64ef6208f325b46d3f57d = L.marker(
+                [31.778, 35.2354],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_f368b1caa58291e0f1c47911fca4e985 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_c659797c68e52edb4d3b26d4cbae159b = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_b18c12d2dffdb19139761d199f6cc09e = $(`&lt;div id=&quot;html_b18c12d2dffdb19139761d199f6cc09e&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_005.jpg&lt;br&gt;2025:01:13 12:30:00&lt;br&gt;iPhone 15 Pro&lt;/div&gt;`)[0];
+                popup_c659797c68e52edb4d3b26d4cbae159b.setContent(html_b18c12d2dffdb19139761d199f6cc09e);
+            
+        
+
+        marker_1403742fe0d64ef6208f325b46d3f57d.bindPopup(popup_c659797c68e52edb4d3b26d4cbae159b)
+        ;
+
+        
+    
+    
+                marker_1403742fe0d64ef6208f325b46d3f57d.setIcon(icon_f368b1caa58291e0f1c47911fca4e985);
+            
+    
+            ant_path_0294d7a4bd599b884128032789e4b6ac = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_a9e1ac0dc3a6bd8ef956e2844b065688 = L.marker(
+                [31.7742, 35.2258],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_7f6e70f43f2854cd8cd3b686a87cb1d2 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_5753e4e1dffa88d0b4f4c558ca2fea7f = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_e59837d63b6d69210ce64b9e39f8b736 = $(`&lt;div id=&quot;html_e59837d63b6d69210ce64b9e39f8b736&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_006.jpg&lt;br&gt;2025:01:13 16:45:00&lt;br&gt;iPhone 15 Pro&lt;/div&gt;`)[0];
+                popup_5753e4e1dffa88d0b4f4c558ca2fea7f.setContent(html_e59837d63b6d69210ce64b9e39f8b736);
+            
+        
+
+        marker_a9e1ac0dc3a6bd8ef956e2844b065688.bindPopup(popup_5753e4e1dffa88d0b4f4c558ca2fea7f)
+        ;
+
+        
+    
+    
+                marker_a9e1ac0dc3a6bd8ef956e2844b065688.setIcon(icon_7f6e70f43f2854cd8cd3b686a87cb1d2);
+            
+    
+            ant_path_be9b3a9c808d4c1b99d70571d64ec238 = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_4ea8a0b6a030d81b6ad45c951a476816 = L.marker(
+                [32.794, 34.9896],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_fa5150d6114d04f127ce7c19c98df05f = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_2cae7e8aed3147321b7359c3a88fe984 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_a38872044726667aea769d59f9138ed6 = $(`&lt;div id=&quot;html_a38872044726667aea769d59f9138ed6&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_007.jpg&lt;br&gt;2025:01:14 10:00:00&lt;br&gt;iPhone 15 Pro&lt;/div&gt;`)[0];
+                popup_2cae7e8aed3147321b7359c3a88fe984.setContent(html_a38872044726667aea769d59f9138ed6);
+            
+        
+
+        marker_4ea8a0b6a030d81b6ad45c951a476816.bindPopup(popup_2cae7e8aed3147321b7359c3a88fe984)
+        ;
+
+        
+    
+    
+                marker_4ea8a0b6a030d81b6ad45c951a476816.setIcon(icon_fa5150d6114d04f127ce7c19c98df05f);
+            
+    
+            ant_path_78e5d9b46cbc9ec9c9892d8541627164 = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_6be7e4b28f9f2fcbc572a5dd075f0668 = L.marker(
+                [32.8115, 34.9986],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_b2128ff59429d2d665b5d368a63564ac = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;green&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_9c712fde2a04afe66f4f58a93b94eefe = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_9ece135223768d84381b845d39a967bd = $(`&lt;div id=&quot;html_9ece135223768d84381b845d39a967bd&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_008.jpg&lt;br&gt;2025:01:14 13:30:00&lt;br&gt;EOS R5&lt;/div&gt;`)[0];
+                popup_9c712fde2a04afe66f4f58a93b94eefe.setContent(html_9ece135223768d84381b845d39a967bd);
+            
+        
+
+        marker_6be7e4b28f9f2fcbc572a5dd075f0668.bindPopup(popup_9c712fde2a04afe66f4f58a93b94eefe)
+        ;
+
+        
+    
+    
+                marker_6be7e4b28f9f2fcbc572a5dd075f0668.setIcon(icon_b2128ff59429d2d665b5d368a63564ac);
+            
+    
+            ant_path_8df637bf1e5c7d204950165e5fa4afc1 = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_66ca9e0ee1b41026422762936d672390 = L.marker(
+                [31.253, 34.7915],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_861a411eaed092e0da2088df4b55ef95 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;blue&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_e37c721746c369659ebb97f357ebad72 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_dc48a8b1403200f8ecb3a8765182a625 = $(`&lt;div id=&quot;html_dc48a8b1403200f8ecb3a8765182a625&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_009.jpg&lt;br&gt;2025:01:15 09:30:00&lt;br&gt;Galaxy S23&lt;/div&gt;`)[0];
+                popup_e37c721746c369659ebb97f357ebad72.setContent(html_dc48a8b1403200f8ecb3a8765182a625);
+            
+        
+
+        marker_66ca9e0ee1b41026422762936d672390.bindPopup(popup_e37c721746c369659ebb97f357ebad72)
+        ;
+
+        
+    
+    
+                marker_66ca9e0ee1b41026422762936d672390.setIcon(icon_861a411eaed092e0da2088df4b55ef95);
+            
+    
+            ant_path_10891123def824584f1b826e6b50d04d = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_686a1f6a335b0c56651ff7f0c5514f90 = L.marker(
+                [31.262, 34.8013],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_0e4d85cfbc0ef3034996eb910a243927 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;blue&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_785ae7b631504f89b49f1c658651e09e = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_34e6c5295c783a90f51e108eaaad1dbf = $(`&lt;div id=&quot;html_34e6c5295c783a90f51e108eaaad1dbf&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_010.jpg&lt;br&gt;2025:01:15 14:00:00&lt;br&gt;Galaxy S23&lt;/div&gt;`)[0];
+                popup_785ae7b631504f89b49f1c658651e09e.setContent(html_34e6c5295c783a90f51e108eaaad1dbf);
+            
+        
+
+        marker_686a1f6a335b0c56651ff7f0c5514f90.bindPopup(popup_785ae7b631504f89b49f1c658651e09e)
+        ;
+
+        
+    
+    
+                marker_686a1f6a335b0c56651ff7f0c5514f90.setIcon(icon_0e4d85cfbc0ef3034996eb910a243927);
+            
+    
+            ant_path_60a7618bd40780b5f801fd8c6945aaf7 = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_3e5473d175d50bb0a12283c84832f5ea = L.marker(
+                [29.5569, 34.9498],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_429242dedb94e8e540048d74d9855688 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;blue&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_9df116ebb2cb0c6aeea3d5ade91af875 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_8df1361ab4bbd0e2d615cc14ea3c2067 = $(`&lt;div id=&quot;html_8df1361ab4bbd0e2d615cc14ea3c2067&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_011.jpg&lt;br&gt;2025:01:16 11:00:00&lt;br&gt;Galaxy S23&lt;/div&gt;`)[0];
+                popup_9df116ebb2cb0c6aeea3d5ade91af875.setContent(html_8df1361ab4bbd0e2d615cc14ea3c2067);
+            
+        
+
+        marker_3e5473d175d50bb0a12283c84832f5ea.bindPopup(popup_9df116ebb2cb0c6aeea3d5ade91af875)
+        ;
+
+        
+    
+    
+                marker_3e5473d175d50bb0a12283c84832f5ea.setIcon(icon_429242dedb94e8e540048d74d9855688);
+            
+    
+            ant_path_c3be4d9a468b9bdae154c4b50ae52126 = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_a57f24de12213653871da4bf99eff843 = L.marker(
+                [29.54, 34.9415],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_f2b621e143287183dbbf857c36d5a2f9 = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;red&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_158702f990d78a64fc379d53c974632d = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_cf7ee0ce18b5616da2eeaac962f5aa18 = $(`&lt;div id=&quot;html_cf7ee0ce18b5616da2eeaac962f5aa18&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_012.jpg&lt;br&gt;2025:01:16 15:30:00&lt;br&gt;iPhone 15 Pro&lt;/div&gt;`)[0];
+                popup_158702f990d78a64fc379d53c974632d.setContent(html_cf7ee0ce18b5616da2eeaac962f5aa18);
+            
+        
+
+        marker_a57f24de12213653871da4bf99eff843.bindPopup(popup_158702f990d78a64fc379d53c974632d)
+        ;
+
+        
+    
+    
+                marker_a57f24de12213653871da4bf99eff843.setIcon(icon_f2b621e143287183dbbf857c36d5a2f9);
+            
+    
+            ant_path_97697ea2807b0372e774ef461393508d = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_15c8f2c02389f48032af17c08b9c31f8 = L.marker(
+                [28.528803, 34.469901],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_7572327382ac83314ae671be2a9088df = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;purple&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_51f4d4355267fb7b6a69d6b763f78d6c = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_4e079e0d0acf4982319e01696827ab88 = $(`&lt;div id=&quot;html_4e079e0d0acf4982319e01696827ab88&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;20230803_114132.jpg&lt;br&gt;2023:08:03 11:41:33&lt;br&gt;Galaxy A24&lt;/div&gt;`)[0];
+                popup_51f4d4355267fb7b6a69d6b763f78d6c.setContent(html_4e079e0d0acf4982319e01696827ab88);
+            
+        
+
+        marker_15c8f2c02389f48032af17c08b9c31f8.bindPopup(popup_51f4d4355267fb7b6a69d6b763f78d6c)
+        ;
+
+        
+    
+    
+                marker_15c8f2c02389f48032af17c08b9c31f8.setIcon(icon_7572327382ac83314ae671be2a9088df);
+            
+    
+            ant_path_1e6184e677e35cf04985a9cfd0c3e27d = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_8db423b9603e5f99fc8233c96cf83bc9 = L.marker(
+                [29.433605, 34.828823],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_aac9707fd0b7e338e2f7af93439464da = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;purple&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_1193b33df44d65e55e4c5faedba6245d = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_dad83adca1e3ecb4035fd34a9957881b = $(`&lt;div id=&quot;html_dad83adca1e3ecb4035fd34a9957881b&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;20230803_125716.jpg&lt;br&gt;2023:08:03 12:57:16&lt;br&gt;Galaxy A24&lt;/div&gt;`)[0];
+                popup_1193b33df44d65e55e4c5faedba6245d.setContent(html_dad83adca1e3ecb4035fd34a9957881b);
+            
+        
+
+        marker_8db423b9603e5f99fc8233c96cf83bc9.bindPopup(popup_1193b33df44d65e55e4c5faedba6245d)
+        ;
+
+        
+    
+    
+                marker_8db423b9603e5f99fc8233c96cf83bc9.setIcon(icon_aac9707fd0b7e338e2f7af93439464da);
+            
+    
+            ant_path_e07536fbc466b1f518734ede562b3d10 = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var marker_b149e344c60f6dafb1367b958f692837 = L.marker(
+                [31.253, 34.7915],
+                {
+}
+            ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+    
+            var icon_f78afd49f42586f5383b89f1e6c8eb1a = L.AwesomeMarkers.icon(
+                {
+  &quot;markerColor&quot;: &quot;blue&quot;,
+  &quot;iconColor&quot;: &quot;white&quot;,
+  &quot;icon&quot;: &quot;camera&quot;,
+  &quot;prefix&quot;: &quot;fa&quot;,
+  &quot;extraClasses&quot;: &quot;fa-rotate-0&quot;,
+}
+            );
+        
+    
+        var popup_be3e72949359dab6ca49ac4a93d37bb7 = L.popup({
+  &quot;maxWidth&quot;: &quot;100%&quot;,
+});
+
+        
+            
+                var html_f08701f28a4c218b6cfb07fefb6322f5 = $(`&lt;div id=&quot;html_f08701f28a4c218b6cfb07fefb6322f5&quot; style=&quot;width: 100.0%; height: 100.0%;&quot;&gt;IMG_009.jpg&lt;br&gt;2025:01:15 09:30:00&lt;br&gt;Galaxy S23&lt;/div&gt;`)[0];
+                popup_be3e72949359dab6ca49ac4a93d37bb7.setContent(html_f08701f28a4c218b6cfb07fefb6322f5);
+            
+        
+
+        marker_b149e344c60f6dafb1367b958f692837.bindPopup(popup_be3e72949359dab6ca49ac4a93d37bb7)
+        ;
+
+        
+    
+    
+                marker_b149e344c60f6dafb1367b958f692837.setIcon(icon_f78afd49f42586f5383b89f1e6c8eb1a);
+            
+    
+            ant_path_ffdf26dd3e48875c046f298d60eebd6d = L.polyline.antPath(
+              [[28.528803, 34.469901], [29.433605, 34.828823], [32.0853, 34.7818], [32.0804, 34.7805], [32.0667, 34.7667], [31.7683, 35.2137], [31.778, 35.2354], [31.7742, 35.2258], [32.794, 34.9896], [32.8115, 34.9986], [31.253, 34.7915], [31.253, 34.7915], [31.262, 34.8013], [29.5569, 34.9498], [29.54, 34.9415]],
+              {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;red&quot;,
+  &quot;weight&quot;: 5,
+  &quot;opacity&quot;: 0.5,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: [
+10,
+20,
+],
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: false,
+  &quot;fillColor&quot;: &quot;red&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;smoothFactor&quot;: 1.0,
+  &quot;noClip&quot;: false,
+  &quot;paused&quot;: false,
+  &quot;reverse&quot;: false,
+  &quot;hardwareAcceleration&quot;: false,
+  &quot;delay&quot;: 400,
+  &quot;pulseColor&quot;: &quot;#FFFFFF&quot;,
+}
+        ).addTo(map_8e6ddb7045f89608d04d629f28378d86);
+        
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div>

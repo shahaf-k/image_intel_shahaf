@@ -1,0 +1,253 @@
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --line-color: #334155; }
+        body { font-family: system-ui, -apple-system, sans-serif; direction: rtl; background: #f1f5f9; padding: 20px; }
+
+        .timeline { position: relative; max-width: 800px; margin: auto; padding: 20px 0; }
+
+        /* הקו המרכזי */
+        .timeline::before {
+            content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+            width: 2px; height: 100%; background: var(--line-color); opacity: 0.2;
+        }
+
+        .entry { position: relative; width: 100%; margin: 20px 0; display: flex; justify-content: space-between; align-items: center; }
+        .entry:nth-child(even) { flex-direction: row-reverse; }
+
+        .card {
+            width: 42%; padding: 15px; border-radius: 10px; background: white;
+            border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.2s ease-in-out; z-index: 2;
+        }
+
+
+        .card:hover { transform: translateY(-3px); border-color: #3b82f6; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+
+        .extra-details { 
+            display: none; margin-top: 10px; padding-top: 10px; 
+            border-top: 1px dashed #cbd5e0; font-size: 0.85em; color: #64748b; 
+        }
+        .card:hover .extra-details { display: block; }
+
+        .gap-marker {
+            width: 100%; text-align: center; margin: 30px 0; position: relative; z-index: 3;
+            color: #ef4444; font-weight: bold; font-size: 0.9em;
+        }
+        .gap-marker span { background: #fee2e2; padding: 5px 15px; border-radius: 20px; border: 1px solid #fecdd3; }
+
+        /* עיגול על הציר */
+        .dot { 
+            position: absolute; left: 50%; transform: translateX(-50%); 
+            width: 12px; height: 12px; background: white; border: 2px solid var(--line-color); 
+            border-radius: 50%; z-index: 3; 
+        }
+
+        .brand-icon { font-size: 1.2em; margin-left: 8px; color: #475569; }
+    </style>
+    <div class="timeline">
+    
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="card" style="background-color: #f0fdf4;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">2025:01:12 08:30:00</div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-solid fa-mobile-screen brand-icon"></i>
+                            <span style="font-size: 0.9em; color: #334155;">IMG_001.jpg</span>
+                        </div>
+
+                        <div class="extra-details">
+                            <div><i class="fa-solid fa-microchip"></i> מודל: Galaxy S23</div>
+                            <div style="color: #059669; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="card" style="background-color: #f0fdf4;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">2025:01:12 11:15:00</div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-solid fa-mobile-screen brand-icon"></i>
+                            <span style="font-size: 0.9em; color: #334155;">IMG_002.jpg</span>
+                        </div>
+
+                        <div class="extra-details">
+                            <div><i class="fa-solid fa-microchip"></i> מודל: Galaxy S23</div>
+                            <div style="color: #059669; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="card" style="background-color: #f0fdf4;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">2025:01:12 14:00:00</div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-solid fa-mobile-screen brand-icon"></i>
+                            <span style="font-size: 0.9em; color: #334155;">IMG_003.jpg</span>
+                        </div>
+
+                        <div class="extra-details">
+                            <div><i class="fa-solid fa-microchip"></i> מודל: Galaxy S23</div>
+                            <div style="color: #059669; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gap-marker"><span><i class="fa-solid fa-triangle-exclamation"></i> פער של מעל 12 שעות</span></div>
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="card" style="background-color: #ffffff;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">2025:01:13 09:00:00</div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-brands fa-apple brand-icon"></i>
+                            <span style="font-size: 0.9em; color: #334155;">IMG_004.jpg</span>
+                        </div>
+
+                        <div class="extra-details">
+                            <div><i class="fa-solid fa-microchip"></i> מודל: iPhone 15 Pro</div>
+                            <div style="color: #059669; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="card" style="background-color: #ffffff;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">2025:01:13 12:30:00</div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-brands fa-apple brand-icon"></i>
+                            <span style="font-size: 0.9em; color: #334155;">IMG_005.jpg</span>
+                        </div>
+
+                        <div class="extra-details">
+                            <div><i class="fa-solid fa-microchip"></i> מודל: iPhone 15 Pro</div>
+                            <div style="color: #059669; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="card" style="background-color: #ffffff;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">2025:01:13 16:45:00</div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-brands fa-apple brand-icon"></i>
+                            <span style="font-size: 0.9em; color: #334155;">IMG_006.jpg</span>
+                        </div>
+
+                        <div class="extra-details">
+                            <div><i class="fa-solid fa-microchip"></i> מודל: iPhone 15 Pro</div>
+                            <div style="color: #059669; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gap-marker"><span><i class="fa-solid fa-triangle-exclamation"></i> פער של מעל 12 שעות</span></div>
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="card" style="background-color: #f0fdf4;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">2025:01:14 10:00:00</div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-brands fa-apple brand-icon"></i>
+                            <span style="font-size: 0.9em; color: #334155;">IMG_007.jpg</span>
+                        </div>
+
+                        <div class="extra-details">
+                            <div><i class="fa-solid fa-microchip"></i> מודל: iPhone 15 Pro</div>
+                            <div style="color: #059669; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="card" style="background-color: #f0fdf4;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">2025:01:14 13:30:00</div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-solid fa-camera brand-icon"></i>
+                            <span style="font-size: 0.9em; color: #334155;">IMG_008.jpg</span>
+                        </div>
+
+                        <div class="extra-details">
+                            <div><i class="fa-solid fa-microchip"></i> מודל: EOS R5</div>
+                            <div style="color: #059669; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gap-marker"><span><i class="fa-solid fa-triangle-exclamation"></i> פער של מעל 12 שעות</span></div>
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="card" style="background-color: #ffffff;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">2025:01:15 09:30:00</div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-solid fa-mobile-screen brand-icon"></i>
+                            <span style="font-size: 0.9em; color: #334155;">IMG_009.jpg</span>
+                        </div>
+
+                        <div class="extra-details">
+                            <div><i class="fa-solid fa-microchip"></i> מודל: Galaxy S23</div>
+                            <div style="color: #059669; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="card" style="background-color: #ffffff;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">2025:01:15 14:00:00</div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-solid fa-mobile-screen brand-icon"></i>
+                            <span style="font-size: 0.9em; color: #334155;">IMG_010.jpg</span>
+                        </div>
+
+                        <div class="extra-details">
+                            <div><i class="fa-solid fa-microchip"></i> מודל: Galaxy S23</div>
+                            <div style="color: #059669; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gap-marker"><span><i class="fa-solid fa-triangle-exclamation"></i> פער של מעל 12 שעות</span></div>
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="card" style="background-color: #fffbeb;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">2025:01:16 11:00:00</div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-solid fa-mobile-screen brand-icon"></i>
+                            <span style="font-size: 0.9em; color: #334155;">IMG_011.jpg</span>
+                        </div>
+
+                        <div class="extra-details">
+                            <div><i class="fa-solid fa-microchip"></i> מודל: Galaxy S23</div>
+                            <div style="color: #059669; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="entry">
+                    <div class="dot"></div>
+                    <div class="card" style="background-color: #fffbeb;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">2025:01:16 15:30:00</div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fa-brands fa-apple brand-icon"></i>
+                            <span style="font-size: 0.9em; color: #334155;">IMG_012.jpg</span>
+                        </div>
+
+                        <div class="extra-details">
+                            <div><i class="fa-solid fa-microchip"></i> מודל: iPhone 15 Pro</div>
+                            <div style="color: #059669; font-weight: 500;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Intel</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 50px auto; text-align: center; }
+        input, button { font-size: 18px; padding: 10px; margin: 10px; }
+        button { background: #2E86AB; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Image Intel</h1>
+    <p>מערכת חילוץ מודיעין מתמונות</p>
+    <form action="/analyze" method="POST">
+        <input type="text" name="folder_path" placeholder="נתיב לתיקיית תמונות" size="40">
+        <br>
+        <button type="submit">נתח תמונות</button>
+    </form>
+</body>
+</html>

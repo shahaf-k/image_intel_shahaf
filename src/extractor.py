@@ -12,27 +12,46 @@ extractor.py - שליפת EXIF מתמונות
 """
 
 
+def dms_to_decimal(dms_tuple, direction_ref):
+    degrees = float(dms_tuple[0])
+    minutes = float(dms_tuple[1])
+    seconds = float(dms_tuple[2])
+
+    decimal = degrees + (minutes / 60.0) + (seconds / 3600.0)
+
+    if direction_ref in ['S', 'W']:
+        decimal = -decimal
+
+    return decimal
+
 def has_gps(data: dict):
-    pass
+    return "GPSInfo" in data
 
 
 def latitude(data: dict):
-    pass
+    gps_info=data.get("GPSInfo")
+    if gps_info and (2 in gps_info) and (1 in gps_info):
+        return dms_to_decimal(gps_info[2], gps_info[1])
+    return None
 
 
 def longitude(data: dict):
-    pass
+    gps_info=data.get("GPSInfo")
+    if gps_info and (4 in gps_info) and (3 in gps_info):
+        return dms_to_decimal(gps_info[4], gps_info[3])
+    return None
 
-def datatime(data: dict):
-    pass
+
+def get_datetime(data: dict):
+    return data.get("DateTimeOriginal") or data.get("DateTime")
 
 
 def camera_make(data: dict):
-    pass
+    return data.get("Make")
 
 
 def camera_model(data: dict):
-    pass
+    return data.get("Model")
 
 
 def extract_metadata(image_path):
@@ -50,8 +69,8 @@ def extract_metadata(image_path):
 
     # תיקון: טיפול בתמונה בלי EXIF - בלי זה, exif.items() נופל עם AttributeError
     try:
-        img = Image.open(image_path)
-        exif = img._getexif()
+        with Image.open(image_path) as img:
+            exif = img._getexif()
     except Exception:
         exif = None
 
@@ -75,7 +94,7 @@ def extract_metadata(image_path):
 
     exif_dict = {
         "filename": path.name,
-        "datetime": datatime(data),
+        "datetime": get_datetime(data),
         "latitude": latitude(data),
         "longitude": longitude(data),
         "camera_make": camera_make(data),
@@ -86,6 +105,7 @@ def extract_metadata(image_path):
 
 
 def extract_all(folder_path):
+
     """
     שולף EXIF מכל התמונות בתיקייה.
 
@@ -95,4 +115,15 @@ def extract_all(folder_path):
     Returns:
         list של dicts (כמו extract_metadata)
     """
-    pass
+    results=[]
+    path= Path(folder_path)
+
+    if not path.is_dir():
+        return results
+
+    for fil_path in path.iterdir():
+        if fil_path.is_file() and fil_path.suffix.lower() in [".jpg", ".jpeg", ".png", ".webp", ".tiff", ".heic"]:
+            metadata=extract_metadata(fil_path)
+            results.append(metadata)
+
+    return results

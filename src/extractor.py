@@ -13,27 +13,74 @@ extractor.py - שליפת EXIF מתמונות
 
 
 def has_gps(data: dict):
-    pass
+    return 'GPSInfo' in data
 
 
 def latitude(data: dict):
-    pass
+    if 'GPSInfo' in data and data['GPSInfo']:
+        # קו רוחב תמיד יושב על מפתחות 1 (Ref) ו-2 (Data)
+        if 1 in data['GPSInfo'] and 2 in data['GPSInfo']:
+            lat = data['GPSInfo'][2]
+            decimal_lat = float(lat[0]) + (float(lat[1]) / 60) + (float(lat[2]) / 3600)
+
+            # בדיקה רגילה: צפון
+            if data['GPSInfo'][1] == 'N':
+                return decimal_lat
+            # הפולבק: דרום (באותם מפתחות בדיוק)
+            elif data['GPSInfo'][1] == 'S':
+                return -decimal_lat
+
+            # מקרה קצה (אם חסרה האות אבל יש נתונים)
+            return decimal_lat
+
+    return None
 
 
 def longitude(data: dict):
-    pass
+    if 'GPSInfo' in data and data['GPSInfo']:
+        # קו אורך תמיד יושב על מפתחות 3 (Ref) ו-4 (Data)
+        if 3 in data['GPSInfo'] and 4 in data['GPSInfo']:
+            lon = data['GPSInfo'][4]
+            decimal_lon = float(lon[0]) + (float(lon[1]) / 60) + (float(lon[2]) / 3600)
+
+            # בדיקה רגילה: מזרח
+            if data['GPSInfo'][3] == 'E':
+                return decimal_lon
+            # הפולבק: מערב (באותם מפתחות בדיוק)
+            elif data['GPSInfo'][3] == 'W':
+                return -decimal_lon
+
+            # מקרה קצה
+            return decimal_lon
+
+    return None
+'''
+הוספת לוגיקה לחישוב קו אורך עשרוני
+'''
 
 def datatime(data: dict):
-    pass
+    if "DateTimeOriginal" in data:
+        return data["DateTimeOriginal"]
+    elif "DateTimeDigitized" in data:
+        return data["DateTimeDigitized"]
+    elif "DateTime" in data:
+        return data["DateTime"]
+'''
+הוספת פונקציה לשליפת זמן יצירת התמונה
+'''
 
 
 def camera_make(data: dict):
-    pass
+    if "Make" in data:
+        return data["Make"].strip("\x00")
 
 
 def camera_model(data: dict):
-    pass
-
+    if "Model" in data:
+        return data["Model"].strip("\x00")
+'''
+שני הפונקציות האחרונות אחראיים לשליפת יצרן ודגם המצלמה
+'''
 
 def extract_metadata(image_path):
     """
@@ -95,4 +142,28 @@ def extract_all(folder_path):
     Returns:
         list של dicts (כמו extract_metadata)
     """
-    pass
+    results = []
+    dir_path = Path(folder_path)
+
+    if not dir_path.is_dir():
+        print(f"Error: {folder_path} is not a valid directory.")
+        return results
+
+    for file_path in dir_path.rglob('*'):
+        if file_path.is_file() and file_path.suffix.lower() in ['.jpg', '.jpeg', '.png', '.tiff']:
+            metadata = extract_metadata(str(file_path))
+            results.append(metadata)
+
+    return results
+
+'''
+ביצוע סריקה לתיקיית תמונות
+'''
+
+#=========================================================================================#
+
+'''
+הוספת הדפסה סופית להדפסה כולל עיצוב שורות
+'''
+#Example = extract_all("C:/Intel/pycharm/pythonProject12/images")
+#print(*Example, sep='\n')
